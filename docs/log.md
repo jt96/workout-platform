@@ -39,3 +39,26 @@
 - **Other options:** HTTPS, signed in through the GitHub CLI.
 - **Why:** I already had an SSH key on my GitHub account, and I prefer it for pushing.
 - **Downside I'm accepting:** I have to keep the private key safe and set up a key on each computer I use.
+
+## 2026-12-30: Chose wger as the app
+
+- **Decision:** Run wger, an open-source workout tracker, instead of writing my own app.
+- **Other options:** Build a small workout app myself.
+- **Why:** I want to spend my time on infrastructure, not app code. wger has a web server, database, cache and background jobs, so it's realistic to deploy, back up and monitor. It also fits my interest in fitness.
+- **Downside I'm accepting:** I depend on code I didn't write, so I need to learn how it fits together and keep up with its updates.
+
+## 2026-12-30: What each wger container does
+
+- **nginx:** The front door. Takes requests from the browser, passes them to the app, and serves images and styling.
+- **web:** The wger app itself. Handles logins, workouts and pages.
+- **db:** Postgres, the database. Stores my workouts permanently.
+- **cache:** Redis. Keeps often-used data in memory so the app is faster.
+- **celery:** Runs slower jobs in the background.
+
+**Saving a workout:** browser → nginx → web → db
+
+**Where to look first when something breaks:**
+
+- Page won't load at all: nginx
+- Page loads with an error: web
+- Workouts missing or not saving: db
