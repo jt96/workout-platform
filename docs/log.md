@@ -69,3 +69,10 @@
 - **What broke:** Docker Desktop had no WSL integration setting, and GitHub blocked my first push over a private email.
 - **Fix:** Updated Docker Desktop, and switched to GitHub's `noreply` address.
 - **Next:** Restart wger and confirm my data is still there.
+
+## 2026-12-30: Two AWS accounts instead of four
+
+- **Decision:** Use a management account and one workload account that holds both dev and prod.
+- **Other options:** Four accounts: management, security, dev and prod.
+- **Why:** Account setup was my biggest time risk. I'd rather spend that time on restores, monitoring and break-fix drills, which matter more for support and operations roles.
+- **Downside I'm accepting:** Dev and prod are less isolated, so a mistake in one could affect the other.
