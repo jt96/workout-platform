@@ -76,3 +76,24 @@
 - **Other options:** Four accounts: management, security, dev and prod.
 - **Why:** Account setup was my biggest time risk. I'd rather spend that time on restores, monitoring and break-fix drills, which matter more for support and operations roles.
 - **Downside I'm accepting:** Dev and prod are less isolated, so a mistake in one could affect the other.
+
+## 2026-12-31: Run prod only when I need it
+
+- **Decision:** Keep the prod server off and turn it on for demos.
+- **Other options:** Leave it on all the time.
+- **Why:** It cuts the cost from about $40 to about $12 a month, and nobody else depends on the site.
+- **Downside I'm accepting:** There's no always-on link to share, and I'll have less real uptime and monitoring data.
+
+## 2026-12-31: Found where wger stores its data
+
+- **Did:** Restarted wger and confirmed my routine and weight were still there.
+- **Found:** The database is in the `wger-local_postgres-data` volume.
+- **Learned:** Containers are replaced on restart, but volumes stay. `docker compose down -v` would delete them.
+- **For week 5:** Back up `postgres-data` and `media`. The rest can be recreated.
+
+## 2026-12-31: Read through wger's Docker Compose setup
+
+- **Learned:** Only nginx is open to the outside. The database is reachable only by the other containers.
+- **Learned:** `web` waits until `db` and `cache` pass their health checks before starting.
+- **Learned:** The setup is split across files. `docker-compose.yml` includes `services/postgres.yaml`, `redis.yaml` and `powersync.yaml`.
+- **Why it matters:** If wger won't start, check the health of `db` and `cache` first.
