@@ -62,3 +62,10 @@
 - Page won't load at all: nginx
 - Page loads with an error: web
 - Workouts missing or not saving: db
+
+## 2026-12-30: Day 1 finished
+
+- **Did:** Set up my tools, published the repo, and ran wger locally with a routine and a weight entry saved.
+- **What broke:** Docker Desktop had no WSL integration setting, and GitHub blocked my first push over a private email.
+- **Fix:** Updated Docker Desktop, and switched to GitHub's `noreply` address.
+- **Next:** Restart wger and confirm my data is still there.
