@@ -25,3 +25,17 @@
 - **Did:** Set up WSL, Docker, Terraform, Ansible and the AWS CLI. Took down my old AWS project.
 - **What broke:** Docker Desktop had no WSL integration setting.
 - **Fix:** Updated Docker Desktop, then `docker run hello-world` worked in Ubuntu.
+
+## 2026-12-30: Kept my email private in Git commits
+
+- **Decision:** Use GitHub's `noreply` address for commits.
+- **Other options:** Turn off GitHub's email protection, or make my email public.
+- **Why:** GitHub blocked my first push (error GH007) because the commit contained my private email and the repo is public. I set the `noreply` address, amended the commit and pushed again.
+- **Downside I'm accepting:** I need to set this address on any other computer I use, or the push could be blocked again.
+
+## 2026-12-30: SSH instead of HTTPS for GitHub
+
+- **Decision:** Connect to GitHub with an SSH key.
+- **Other options:** HTTPS, signed in through the GitHub CLI.
+- **Why:** I already had an SSH key on my GitHub account, and I prefer it for pushing.
+- **Downside I'm accepting:** I have to keep the private key safe and set up a key on each computer I use.
