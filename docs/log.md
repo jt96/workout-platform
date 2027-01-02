@@ -112,3 +112,10 @@
 - **What broke:** I renamed the resource's label instead of its `name`. Terraform deleted and created at the same time and failed with `ParameterAlreadyExists`.
 - **Fix:** Destroyed it and corrected the label and `name`. I didn't use `overwrite`, because it would have hidden the cause.
 - **Learned:** The label is Terraform's nickname, and `name` is what AWS sees. Changing either one can destroy a resource, so I need to read every plan for destroys.
+
+## 2027-01-01: Day 3 finished, week 1 done
+
+- **Did:** Set up remote Terraform state, merged my first pull request, and deactivated a year-old admin access key.
+- **Checked:** `aws sts get-caller-identity` still works with the key off, so I'm using temporary credentials.
+- **To do by Jan 8:** Delete the old key in IAM and remove it from `~/.aws/credentials`.
+- **Next:** Create the `workout-platform` account and set up guardrails.
