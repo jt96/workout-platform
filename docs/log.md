@@ -97,3 +97,18 @@
 - **Learned:** `web` waits until `db` and `cache` pass their health checks before starting.
 - **Learned:** The setup is split across files. `docker-compose.yml` includes `services/postgres.yaml`, `redis.yaml` and `powersync.yaml`.
 - **Why it matters:** If wger won't start, check the health of `db` and `cache` first.
+
+## 2027-01-01: State bucket made by hand, in the management account
+
+- **Decision:** Create the Terraform state bucket in the console, in my `nebulops` account.
+- **Other options:** Have Terraform create it and then move its own state in, or put it in the workload account.
+- **Why:** It's a one-time setup, and keeping state out of the workload account protects it if something goes wrong there.
+- **Downside I'm accepting:** The bucket isn't in code, so I need to write down its settings to recreate it.
+- **Settings:** `us-east-1`, versioning on, public access blocked, default encryption.
+
+## 2027-01-01: First Terraform apply
+
+- **Did:** Connected Terraform to my S3 state bucket, then created, changed and destroyed a test parameter.
+- **What broke:** I renamed the resource's label instead of its `name`. Terraform deleted and created at the same time and failed with `ParameterAlreadyExists`.
+- **Fix:** Destroyed it and corrected the label and `name`. I didn't use `overwrite`, because it would have hidden the cause.
+- **Learned:** The label is Terraform's nickname, and `name` is what AWS sees. Changing either one can destroy a resource, so I need to read every plan for destroys.
